@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+service GOJGrader {
+    rpc GradeRequest (GraderRequest) returns (stream GraderResponse);
+}
+
+enum Language {
+    python = 0;
+    java = 1;
+    c = 2;
+    cpp = 3;
+    js = 4;
+}
+
+enum GraderFeedback {
+    TimeLimitExceeded = 0;
+    MemoryLimitExceeded = 1;
+    WrongAnswer = 2;
+    RuntimeError = 3;
+    Nice = 4;
+}
+
+message GraderRequest {
+    string source_code = 1;
+    Language language = 2;
+    string expected_stdout = 3;
+}
+
+message GraderResponse {
+    uint64 req_id = 1;
+
+    oneof response {
+        GraderAcknowledgement acknowledgement = 2;
+        GraderResult grader_result = 3;
+    }
+
+    google.protobuf.Timestamp created_at = 4;
+}
+
+message GraderAcknowledgement {
+    bool ok = 1;
+}
+
+message GraderResult {
+    bool accepted = 1;
+    repeated GraderFeedback feedback = 2;
+    string grader_comment = 3;
+    google.protobuf.Timestamp completed_at = 4;
+}
