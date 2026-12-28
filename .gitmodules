@@ -1,0 +1,3 @@
+[submodule "docker/goj-runtime"]
+	path = docker/goj-runtime
+	url = https://github.com/GOJ-Project/goj-runtime
